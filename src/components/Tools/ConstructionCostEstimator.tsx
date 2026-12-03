@@ -68,9 +68,9 @@ const ESTIMATOR_FAQ = [
   },
   ESTIMATOR_FREE_MODE
     ? {
-        question: 'Is it really free?',
+        question: 'What is free, and what is paid?',
         answer:
-          'Yes — for a limited time, every estimate and PDF is free, for as many builds as you like. We just ask for your name, email and phone so we can send you your estimate and keep you posted when DirectHome launches fully.',
+          `For a limited time, every on-screen estimate is free, for as many builds as you like. We just ask for your name, email and phone. The print-ready PDF report (full bill of quantities) is paid per project: ${PACKAGE_SUMMARY}.`,
       }
     : {
         question: 'How much does a report cost?',
@@ -349,7 +349,7 @@ const ConstructionCostEstimator: React.FC = () => {
         {ESTIMATOR_FREE_MODE ? (
           <p className="mt-2 text-sm text-ink-600">
             <span className="font-semibold text-courtyard-700">Free for a limited time</span> —
-            full estimate and PDF for every building type.
+            full on-screen estimate for every building type. PDF report: {formatNaira(packagePrice)}.
           </p>
         ) : (
           <p className="mt-2 text-sm text-ink-600">
@@ -638,7 +638,7 @@ const ConstructionCostEstimator: React.FC = () => {
       meta={{
         title: 'Construction Cost Estimator Nigeria — Build Budget Tool',
         description:
-          'Construction cost estimator for Nigeria. Get a staged build budget for bungalows, duplexes, storey buildings, apartment blocks, and commercial buildings with materials, labour, fees, and VAT. Free for a limited time.',
+          'Construction cost estimator for Nigeria. Get a staged build budget for bungalows, duplexes, storey buildings, apartment blocks, and commercial buildings with materials, labour, fees, and VAT. Free estimates for a limited time.',
         path: '/construction-estimator',
       }}
       eyebrow={ESTIMATOR_FREE_MODE ? 'Free for a limited time' : 'First estimate free to view'}
@@ -651,7 +651,7 @@ const ConstructionCostEstimator: React.FC = () => {
       }
       heroSubtitle={
         ESTIMATOR_FREE_MODE
-          ? 'Step-by-step estimate for materials, labour, professional fees, permits, extras, and VAT. Free for a limited time — every estimate and PDF, for as many builds as you like.'
+          ? 'Step-by-step estimate for materials, labour, professional fees, permits, extras, and VAT. Free for a limited time — every on-screen estimate, for as many builds as you like. Download the PDF report from ' + formatNaira(ESTIMATOR_MIN_PRICE_NGN) + '.'
           : `Step-by-step estimate for materials, labour, professional fees, permits, extras, and VAT. Your first generation is free to view; reports are priced per project by building type, from ${formatNaira(ESTIMATOR_MIN_PRICE_NGN)}.`
       }
       heroImage={plateBuild}

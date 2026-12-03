@@ -41,7 +41,8 @@ const AdminLayout: React.FC = () => {
     }
   };
 
-  const navigationItems = [
+  // Pages marked comingSoon are placeholders; they stay routable but are hidden from the menu.
+  const allNavigationItems = [
     {
       name: 'Dashboard',
       href: '/admin',
@@ -62,18 +63,21 @@ const AdminLayout: React.FC = () => {
     },
     {
       name: 'Moderation',
+      comingSoon: true,
       href: '/admin/moderation',
       icon: IconFlag,
       current: location.pathname.startsWith('/admin/moderation')
     },
     {
       name: 'Verifications',
+      comingSoon: true,
       href: '/admin/verifications',
       icon: IconShieldCheck,
       current: location.pathname.startsWith('/admin/verifications')
     },
     {
       name: 'Analytics',
+      comingSoon: true,
       href: '/admin/analytics',
       icon: IconChartBar,
       current: location.pathname.startsWith('/admin/analytics')
@@ -92,23 +96,27 @@ const AdminLayout: React.FC = () => {
     },
     {
       name: 'Settings',
+      comingSoon: true,
       href: '/admin/settings',
       icon: IconSettings,
       current: location.pathname.startsWith('/admin/settings')
     },
     {
       name: 'Admin Users',
+      comingSoon: true,
       href: '/admin/admins',
       icon: IconUserShield,
       current: location.pathname.startsWith('/admin/admins')
     },
     {
       name: 'Audit Logs',
+      comingSoon: true,
       href: '/admin/audit',
       icon: IconFileText,
       current: location.pathname.startsWith('/admin/audit')
     }
   ];
+  const navigationItems = allNavigationItems.filter((item) => !('comingSoon' in item && item.comingSoon));
 
   return (
     <div className="min-h-screen bg-gray-50">

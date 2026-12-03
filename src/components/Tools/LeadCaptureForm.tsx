@@ -86,7 +86,7 @@ const LeadCaptureForm: React.FC<LeadCaptureFormProps> = ({
           Where should we send your estimate?
         </h3>
         <p className="text-sm text-ink-600 mt-2">
-          Your full estimate and PDF are free. Tell us a little about you to see it.
+          Your full on-screen estimate is free. Tell us a little about you to see it.
         </p>
       </div>
 

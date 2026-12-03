@@ -719,7 +719,7 @@ const ProfilePage: React.FC = () => {
               <div>
                 <h2 className="text-xl font-semibold text-gray-900 mb-2">My build estimates</h2>
                 <p className="text-gray-600 mb-6">
-                  Construction projects saved to your account. Free for a limited time.
+                  Construction projects saved to your account. Estimates are free for a limited time; PDF reports are paid per project.
                 </p>
 
                 {loadingProjects ? (

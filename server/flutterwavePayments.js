@@ -186,7 +186,7 @@ export async function verifyFlutterwavePayment({
 export async function requireAdmin(authHeader) {
   const token = String(authHeader || '').replace(/^Bearer\s+/i, '').trim()
   if (!token) {
-    return { ok: false, status: 401, error: 'Sign in as admin to view payments.' }
+    return { ok: false, status: 401, error: 'Sign in as an admin to view this page.' }
   }
 
   const url = supabaseUrl()

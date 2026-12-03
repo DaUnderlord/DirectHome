@@ -21,9 +21,9 @@ import { formatNaira } from '../../utils/naira';
 const PROJECT_FAQ = [
   ESTIMATOR_FREE_MODE
     ? {
-        question: 'Is this really free?',
+        question: 'What is free, and what is paid?',
         answer:
-          'Yes. For a limited time, every estimate and PDF is free, for as many builds as you like.',
+          'The on-screen estimate is free for a limited time, for as many builds as you like. Downloading the print-ready PDF with the full bill of quantities is paid per project, by building type.',
       }
     : {
     question: 'How much does a report cost?',
@@ -140,8 +140,10 @@ const ConstructionProjectPage: React.FC = () => {
     void loadProject();
   }, [projectId, user?.id]);
 
+  // Freemium: the on-screen estimate is free; the PDF needs a paid (or complimentary) project.
   const freeLaunch = Boolean(project?.free_access) || ESTIMATOR_FREE_MODE;
-  const paid = project?.status === 'paid' || freeLaunch;
+  const pdfPaid = project?.status === 'paid';
+  const paid = pdfPaid || freeLaunch;
   const estimate = useMemo(
     () => (project ? visibleEstimate(project, freePreview ? localSpecs : null) : null),
     [project, localSpecs, freePreview]
@@ -209,8 +211,10 @@ const ConstructionProjectPage: React.FC = () => {
         path: projectRoute(project.id),
       }}
       eyebrow={
-        freeLaunch
-          ? 'Free for a limited time'
+        pdfPaid
+          ? 'Paid project'
+          : freeLaunch
+          ? 'Free estimate · limited time'
           : paid
             ? 'Paid project'
             : preview
@@ -219,8 +223,10 @@ const ConstructionProjectPage: React.FC = () => {
       }
       heroTitle={project.title}
       heroSubtitle={
-        freeLaunch
-          ? 'Your construction estimate and staged cash plan. Download the PDF for the full bill of quantities — free for a limited time.'
+        pdfPaid
+          ? 'Construction estimate, staged cash plan, and the full bill of quantities in the PDF.'
+          : freeLaunch
+          ? `Your construction estimate is free for a limited time. Pay ${priceLabel} to download the PDF with the full bill of quantities.`
           : paid
           ? 'Construction estimate, staged cash plan, and the full bill of quantities in the PDF.'
           : preview
@@ -258,7 +264,7 @@ const ConstructionProjectPage: React.FC = () => {
         <EstimatorReport
           estimate={estimate}
           comparisons={comparisons}
-          pdfLocked={!paid}
+          pdfLocked={!pdfPaid}
           pdfPrice={price}
           onRequestPdf={() => setShowPdfPaywall(true)}
         />
@@ -282,7 +288,7 @@ const ConstructionProjectPage: React.FC = () => {
         />
       )}
 
-      {canView && !paid && showPdfPaywall && (
+      {canView && !pdfPaid && showPdfPaywall && (
         <ResultPaywall
           toolId="construction-estimator"
           projectId={project.id}
@@ -290,9 +296,12 @@ const ConstructionProjectPage: React.FC = () => {
           title="Download the PDF report"
           description={
             <>
-              The on-screen estimate is free this first time. Pay{' '}
-              <span className="text-courtyard-700 font-semibold">{priceLabel}</span> to download the
-              print-ready PDF for this build.
+              {freeLaunch
+                ? 'Your on-screen estimate is free for a limited time. Pay '
+                : 'The on-screen estimate is free this first time. Pay '}
+              <span className="text-courtyard-700 font-semibold">{priceLabel}</span> (
+              {buildingLabel.toLowerCase()} package) to download the print-ready PDF with the full
+              bill of quantities for this build.
             </>
           }
           onUnlocked={handleUnlocked}

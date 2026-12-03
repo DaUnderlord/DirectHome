@@ -13,7 +13,8 @@ export const DEFAULT_TOOL_PRICE_NGN = 399
 /**
  * Freemium switch. Payments are OFF unless the server env var
  * ESTIMATOR_PAYWALL=on is set (pair it with VITE_ESTIMATOR_PAYWALL=on for the UI).
- * While off, every estimate and PDF is free and users leave their details instead.
+ * While off, the on-screen estimate is free (users leave their details instead);
+ * downloading the PDF still needs a paid project.
  */
 export function isEstimatorPaywallEnabled() {
   return String(process.env.ESTIMATOR_PAYWALL || '').trim().toLowerCase() === 'on'

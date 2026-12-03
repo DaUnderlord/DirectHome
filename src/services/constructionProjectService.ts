@@ -12,7 +12,7 @@ export interface ConstructionProjectSummary {
   preview_granted?: boolean;
   /** Package price in NGN for this project's building type (from the server). */
   price?: number;
-  /** Freemium: true while the paywall is off — estimate and PDF are free. */
+  /** Freemium: true while the paywall is off — the on-screen estimate is free (the PDF is still paid). */
   free_access?: boolean;
   specs: Partial<ConstructionSpecs> & {
     location?: { city?: string | null; state?: string | null };

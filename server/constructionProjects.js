@@ -104,7 +104,7 @@ function toClientProject(row, { includeEstimate }) {
     paid_at: row.paid_at || null,
     preview_granted: Boolean(row.preview_granted),
     price: estimatorPriceFor(row.specs?.buildingType),
-    // Freemium: while the paywall is off, every estimate and PDF is free.
+    // Freemium: while the paywall is off, the on-screen estimate is free. The PDF still needs status 'paid'.
     free_access: !isEstimatorPaywallEnabled(),
     specs: includeEstimate ? row.specs : publicSpecs(row.specs),
   }

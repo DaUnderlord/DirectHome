@@ -141,7 +141,7 @@ const HomePage: React.FC = () => {
           <div className="grid sm:grid-cols-3 gap-10 md:gap-6">
             {[
               { label: 'Nigeria-first pricing', desc: 'Rates tuned for local markets' },
-              { label: 'Free for a limited time', desc: 'Full estimate and PDF for every build type' },
+              { label: 'Free estimates', desc: 'For a limited time · PDF report from ₦399' },
               { label: 'No middlemen', desc: 'Direct connections when listings launch' },
             ].map((item) => (
               <div key={item.label} className="text-center px-4">

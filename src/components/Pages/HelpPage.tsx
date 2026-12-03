@@ -18,12 +18,12 @@ const faqCategories = [
         id: 'gs-2',
         question: 'Do I need an account to use the calculators?',
         answer:
-          'No. You can fill in the Construction Cost Estimator without signing in. For a limited time, every estimate and PDF is free; we just ask for your name, email and phone.',
+          'No. You can fill in the Construction Cost Estimator without signing in. For a limited time, every on-screen estimate is free; we just ask for your name, email and phone. Downloading the PDF report is paid per project, from ₦399.',
       },
       {
         id: 'gs-3',
         question: 'Is creating an account free?',
-        answer: 'Yes. Accounts are free. The estimator is free for a limited time. We may introduce paid packages and premium listing features later.',
+        answer: 'Yes. Accounts are free. On-screen estimates are free for a limited time. The PDF report is paid per project, from ₦399 for a bungalow to ₦979 for an apartment block or commercial building.',
       },
     ],
   },

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 import { listToolPayments, verifyFlutterwavePayment } from './server/flutterwavePayments.js'
 import { listEstimatorLeads } from './server/estimatorLeadsAdmin.js'
+import { getAdminData } from './server/adminOverview.js'
 import {
   claimGuestConstructionProjects,
   createConstructionProject,
@@ -54,6 +55,16 @@ function flutterwaveApiPlugin(): Plugin {
             sendJson(res, result.status || (result.ok ? 200 : 400), result)
           } catch {
             sendJson(res, 500, { ok: false, error: 'Could not load payments.' })
+          }
+          return
+        }
+
+        if (url === '/api/admin' && req.method === 'GET') {
+          try {
+            const result = await getAdminData(req.headers.authorization, query.get('view') || 'summary')
+            sendJson(res, result.status || (result.ok ? 200 : 400), result)
+          } catch {
+            sendJson(res, 500, { ok: false, error: 'Could not load admin data.' })
           }
           return
         }
