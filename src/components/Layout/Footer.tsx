@@ -2,12 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   IconBrandFacebook,
-  IconBrandTwitter,
   IconBrandInstagram,
-  IconBrandLinkedin
+  IconBrandLinkedin,
+  IconBrandTiktok,
 } from '@tabler/icons-react';
 import Logo from '../UI/Logo';
 import { useAuth } from '../../context/AuthContext';
+
+// DirectHome's official social accounts.
+const SOCIAL_LINKS = [
+  { label: 'DirectHome on TikTok', href: 'https://www.tiktok.com/@direct.home', Icon: IconBrandTiktok },
+  { label: 'DirectHome on Instagram', href: 'https://www.instagram.com/directhomes.io/', Icon: IconBrandInstagram },
+  { label: 'DirectHome on Facebook', href: 'https://www.facebook.com/share/1HQabjovri/', Icon: IconBrandFacebook },
+  { label: 'DirectHome on LinkedIn', href: 'https://www.linkedin.com/company/direct-hom3/', Icon: IconBrandLinkedin },
+];
 
 interface FooterLinkProps {
   label: string;
@@ -40,18 +48,17 @@ const Footer: React.FC = () => {
               Plan before you build — construction estimates and a marketplace launching without middlemen.
             </p>
             <div className="flex space-x-4">
-              {[
-                IconBrandFacebook,
-                IconBrandTwitter,
-                IconBrandInstagram,
-                IconBrandLinkedin,
-              ].map((Icon, i) => (
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
-                  key={i}
-                  href="#"
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
                   className="w-10 h-10 border border-white/15 hover:border-paper-50 rounded-sm flex items-center justify-center transition-colors duration-200"
                 >
-                  <Icon className="w-5 h-5 text-paper-200" />
+                  <Icon className="w-5 h-5 text-paper-200" aria-hidden="true" />
                 </a>
               ))}
             </div>
