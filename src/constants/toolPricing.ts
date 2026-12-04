@@ -8,6 +8,9 @@ export const ESTIMATOR_PAYWALL_ENABLED =
   String(import.meta.env.VITE_ESTIMATOR_PAYWALL || '').trim().toLowerCase() === 'on';
 export const ESTIMATOR_FREE_MODE = !ESTIMATOR_PAYWALL_ENABLED;
 
+/** PDF export of the construction estimate. Off during beta; flip to true to restore. */
+export const PDF_DOWNLOAD_ENABLED = false;
+
 /** Legacy flat price — still used for tools that are not priced per building type. */
 export const TOOL_REPORT_PRICE_NGN = 399;
 

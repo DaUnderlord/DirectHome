@@ -32,10 +32,9 @@ const CareersPage: React.FC = () => {
         <section className="rounded-xl border border-charcoal-700/70 bg-charcoal-950/50 p-6">
           <h2 className="font-display text-2xl font-bold text-stone-100 mb-3">Open roles</h2>
           <p className="text-stone-400 leading-relaxed">
-            No listed openings right now — we still want to meet strong people. Send a short note and your
-            resume to{' '}
-            <a href="mailto:norwickprojects@gmail.com" className="text-gold-400 hover:text-gold-300">
-              norwickprojects@gmail.com
+            No listed openings right now — we still want to meet strong people. Call us on{' '}
+            <a href="tel:+2348105797401" className="text-gold-400 hover:text-gold-300">
+              0810 579 7401
             </a>{' '}
             and we will keep you in mind.
           </p>

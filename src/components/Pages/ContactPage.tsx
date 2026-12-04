@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { IconMail, IconPhone, IconMapPin } from '@tabler/icons-react';
+import { IconPhone, IconMapPin } from '@tabler/icons-react';
 import ContentPage from '../UI/ContentPage';
 
 const ContactPage: React.FC = () => {
@@ -88,15 +88,6 @@ const ContactPage: React.FC = () => {
         <div className="space-y-6">
           <h2 className="font-display text-2xl font-bold text-stone-100">Direct lines</h2>
           <div className="space-y-5">
-            <div className="flex items-start gap-3">
-              <IconMail className="text-gold-400 mt-1" size={20} />
-              <div>
-                <p className="text-sm text-stone-500">Email</p>
-                <a href="mailto:norwickprojects@gmail.com" className="text-gold-400 hover:text-gold-300">
-                  norwickprojects@gmail.com
-                </a>
-              </div>
-            </div>
             <div className="flex items-start gap-3">
               <IconPhone className="text-gold-400 mt-1" size={20} />
               <div>

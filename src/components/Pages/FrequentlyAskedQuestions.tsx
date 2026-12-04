@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     q: 'Do I need an account?',
-    a: 'No for filling in the estimator. For a limited time, every on-screen estimate is free — we only ask for your name, email and phone. The print-ready PDF report is priced per project, from ₦399. Accounts are free.',
+    a: 'No for filling in the estimator. For a limited time, every on-screen estimate is free — we only ask for your name, email and phone. Accounts are free.',
   },
   {
     q: 'Are the calculators accurate?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'How do I get in touch?',
-    a: 'Use the Contact page, or email norwickprojects@gmail.com.',
+    a: 'Call us on 0810 579 7401.',
   },
 ];
 

@@ -15,15 +15,20 @@ import EstimatorReport from './EstimatorReport';
 import { BUILDING_LABELS, ESTIMATOR_PACKAGE_ORDER } from './estimatorCopy';
 import plateBuild from '../../assets/plate-build.png';
 import type { ConstructionEstimate, ConstructionSpecs } from '../../types/construction';
-import { ESTIMATOR_FREE_MODE, estimatorPriceFor } from '../../constants/toolPricing';
+import {
+  ESTIMATOR_FREE_MODE,
+  PDF_DOWNLOAD_ENABLED,
+  estimatorPriceFor,
+} from '../../constants/toolPricing';
 import { formatNaira } from '../../utils/naira';
 
 const PROJECT_FAQ = [
   ESTIMATOR_FREE_MODE
     ? {
         question: 'What is free, and what is paid?',
-        answer:
-          'The on-screen estimate is free for a limited time, for as many builds as you like. Downloading the print-ready PDF with the full bill of quantities is paid per project, by building type.',
+        answer: PDF_DOWNLOAD_ENABLED
+          ? 'The on-screen estimate is free for a limited time, for as many builds as you like. Downloading the print-ready PDF with the full bill of quantities is paid per project, by building type.'
+          : 'The on-screen estimate is free for a limited time, for as many builds as you like.',
       }
     : {
     question: 'How much does a report cost?',
@@ -226,7 +231,9 @@ const ConstructionProjectPage: React.FC = () => {
         pdfPaid
           ? 'Construction estimate, staged cash plan, and the full bill of quantities in the PDF.'
           : freeLaunch
-          ? `Your construction estimate is free for a limited time. Pay ${priceLabel} to download the PDF with the full bill of quantities.`
+          ? PDF_DOWNLOAD_ENABLED
+            ? `Your construction estimate is free for a limited time. Pay ${priceLabel} to download the PDF with the full bill of quantities.`
+            : 'Your construction estimate is free for a limited time.'
           : paid
           ? 'Construction estimate, staged cash plan, and the full bill of quantities in the PDF.'
           : preview
@@ -288,7 +295,7 @@ const ConstructionProjectPage: React.FC = () => {
         />
       )}
 
-      {canView && !pdfPaid && showPdfPaywall && (
+      {PDF_DOWNLOAD_ENABLED && canView && !pdfPaid && showPdfPaywall && (
         <ResultPaywall
           toolId="construction-estimator"
           projectId={project.id}

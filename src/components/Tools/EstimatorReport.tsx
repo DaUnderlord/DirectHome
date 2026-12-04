@@ -9,6 +9,7 @@ import {
 } from '../../types/construction';
 import { formatNaira } from '../../utils/naira';
 import { printEstimateReport } from './estimatorPrint';
+import { PDF_DOWNLOAD_ENABLED } from '../../constants/toolPricing';
 import {
   BREAKDOWN_BAR,
   BUILDING_LABELS,
@@ -291,6 +292,8 @@ const EstimatorReport: React.FC<EstimatorReportProps> = ({
             </div>
           </div>
 
+          {PDF_DOWNLOAD_ENABLED && (
+          <>
           <button
             type="button"
             onClick={() => {
@@ -312,6 +315,8 @@ const EstimatorReport: React.FC<EstimatorReportProps> = ({
               This first estimate is free to view.
               {pdfPrice ? ` Pay ${formatNaira(pdfPrice)} to download the print-ready PDF.` : ''}
             </p>
+          )}
+          </>
           )}
 
           <ProfessionalServicesNote />

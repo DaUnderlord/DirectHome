@@ -22,6 +22,13 @@ const teamMembers = [
     bio: 'Licensed architect with 10+ years helping families and Nigerians in the diaspora find and build homes.',
   },
   {
+    name: 'Emmanuel Idowu',
+    role: 'COO (Chief Operating Officer)',
+    image: '/Emmanuel%20Idowu.jpg',
+    imagePosition: 'object-[50%_18%] scale-[1.3] origin-[50%_20%]',
+    bio: 'Runs day-to-day operations, keeping DirectHome’s service reliable for owners, seekers, and builders.',
+  },
+  {
     name: 'Abiodun Owele',
     role: 'Business Analyst & Co-founder',
     image: '/Abiodun%20Owele.jpeg',
@@ -152,7 +159,7 @@ const AboutPage: React.FC = () => {
               A small group building a Nigeria-first housing platform.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {teamMembers.map((member) => (
               <article
                 key={member.name}
